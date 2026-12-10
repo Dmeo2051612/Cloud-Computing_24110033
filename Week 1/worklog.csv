@@ -1,0 +1,7 @@
+Date,Owner,Phase,Task,Deliverable,Hours,Status
+2026-12-10,24110033,Week 1,Research BI tools (Superset vs Metabase) & AWS Learner Lab constraints,Tool selection (Metabase) & IAM LabRole check,2.0,Done
+2026-12-10,24110033,Week 1,Design system architecture v1 on diagrams.net,diagrams/architecture-v1.png & .drawio,2.0,Done
+2026-12-10,24110033,Week 1,Provision S3 buckets (Data Lake & Athena Results) with mandatory tags,evidence/week1/03-04b screenshots,1.5,Done
+2026-12-10,24110033,Week 1,Configure VPC Security Groups (SG-BI-EC2 & SG-RDS-Metadata),evidence/week1/05a-06b screenshots,1.5,Done
+2026-12-10,24110033,Week 1,Configure Amazon Athena Query Settings and initialize bi_analytics_db,sql/01-init-database.sql & 07a-07b screenshots,1.0,Done
+2026-12-11,24110033,Week 1,Organize GitHub repository and finalize Week 1 report,GitHub repo & reports/week1-report.md,1.5,Done

@@ -1,0 +1,1 @@
+CREATE DATABASE bi_analytics_db;

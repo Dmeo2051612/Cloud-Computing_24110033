@@ -1,0 +1,14 @@
+*.pem
+*.key
+.env
+.env.*
+credentials
+aws-credentials*
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+*.csv.gz
+*.parquet
