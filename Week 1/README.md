@@ -11,9 +11,8 @@ Dự án xây dựng nền tảng Business Intelligence tự triển khai sử d
 
 ## 1. Kiến trúc hệ thống (v1)
 
-![Architecture Design v1](./diagrams/architecture-v1.png)
+[Architecture Design v1](./diagrams/architecture-v1.png)
 
-*File nguồn chỉnh sửa:* [`diagrams/architecture-v1.drawio`](./diagrams/architecture-v1.drawio)
 
 ### Luồng dữ liệu chính
 1. **Data Lake & Query Engine:** Dữ liệu thô và dữ liệu đã xử lý được lưu trữ trên Amazon S3 (`raw/`, `processed/`). Amazon Athena đọc dữ liệu trực tiếp từ S3 để thực thi truy vấn SQL và lưu kết quả vào bucket riêng biệt.
