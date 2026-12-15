@@ -39,13 +39,14 @@ Truy vấn kiểm tra trên Athena trả điểm trung bình 5,407, thấp nhấ
 
 ## 3. Danh mục minh chứng Tuần 2 (`evidence/`)
 
-- [01-s3-object-2019.jpg](evidence/01-s3-object-2019.jpg) — Tệp CSV đã tải lên S3.
-- [02-athena-external-table.jpg](evidence/02-athena-external-table.jpg) — External table trên Athena.
-- [03-athena-validation.jpg](evidence/03-athena-validation.jpg) — Kết quả truy vấn kiểm tra dữ liệu.
-- [04-athena-query-history.jpg](evidence/04-athena-query-history.jpg) — Lịch sử và thời điểm thực thi truy vấn.
-- [05-ec2-running.jpg](evidence/05-ec2-running.jpg) — EC2 `t3.medium` ở trạng thái chạy.
-- [06-rds-available.jpg](evidence/06-rds-available.jpg) — RDS PostgreSQL ở trạng thái `Available`.
-- [07-rds-postgresql-config.jpg](evidence/07-rds-postgresql-config.jpg) — Thông số instance PostgreSQL.
+- [01-s3-object-2019.png](evidence/01-s3-object-2019.png) — Tệp CSV đã tải lên S3.
+- [02-athena-external-table.png](evidence/02-athena-external-table.png) — External table trên Athena.
+- [03-athena-validation.png](evidence/03-athena-validation.png) — Kết quả truy vấn kiểm tra dữ liệu.
+- [04a-athena-query-history.png](evidence/04a-athena-query-history.png) — Lịch sử chạy lệnh tạo bảng lúc 14:19:16.
+- [04b-athena-query-history.png](evidence/04b-athena-query-history.png) — Lịch sử chạy truy vấn kiểm tra lúc 14:19:33.
+- [05-ec2-running.png](evidence/05-ec2-running.png) — EC2 `t3.medium` ở trạng thái chạy.
+- [06-rds-available.png](evidence/06-rds-available.png) — RDS PostgreSQL ở trạng thái `Available`.
+- [07-rds-postgresql-config.png](evidence/07-rds-postgresql-config.png) — Thông số instance PostgreSQL.
 - [08-metabase-dashboard.png](evidence/08-metabase-dashboard.png) — Dashboard đầu tiên, chụp trên Chromium chạy tại EC2 lúc 14:47:08 (UTC+07:00).
 
 **Worklog và commit** — [Worklog tuần 2](worklog.csv) · [S3/Athena](https://github.com/Dmeo2051612/Cloud-Computing_24110033/commit/d8afe96) · [RDS](https://github.com/Dmeo2051612/Cloud-Computing_24110033/commit/0e3e572) · [EC2/Metabase](https://github.com/Dmeo2051612/Cloud-Computing_24110033/commit/00c00b2) · [Dashboard](https://github.com/Dmeo2051612/Cloud-Computing_24110033/commit/6ac45e1).

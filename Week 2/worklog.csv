@@ -1,6 +1,6 @@
 Date,Owner,Phase,Task,Deliverable,Hours,Status
 2026-12-11,24110033,Week 2,Organize GitHub repository and finalize Week 1 report,Week 1/README.md,1.5,Done
-2026-12-15,24110033,Week 2,Upload 2019 CSV and validate external table in Athena with Codex assistance,Week 2/README.md | Week 2/sql/02-create-happiness-2019.sql | Week 2/sql/03-validate-happiness-2019.sql | Week 2/evidence/04-athena-query-history.jpg,2.0,Done
-2026-12-15,24110033,Week 2,Provision private PostgreSQL metadata database with Codex assistance,Week 2/evidence/06-rds-available.jpg | Week 2/evidence/07-rds-postgresql-config.jpg,1.5,Done
-2026-12-15,24110033,Week 2,Deploy Docker Metabase on EC2 and validate app database with Codex assistance,Week 2/deploy/start-metabase.sh | Week 2/evidence/05-ec2-running.jpg,2.5,Done
+2026-12-15,24110033,Week 2,Upload 2019 CSV and validate external table in Athena with Codex assistance,Week 2/README.md | Week 2/sql/02-create-happiness-2019.sql | Week 2/sql/03-validate-happiness-2019.sql | Week 2/evidence/04a-athena-query-history.png | Week 2/evidence/04b-athena-query-history.png,2.0,Done
+2026-12-15,24110033,Week 2,Provision private PostgreSQL metadata database with Codex assistance,Week 2/evidence/06-rds-available.png | Week 2/evidence/07-rds-postgresql-config.png,1.5,Done
+2026-12-15,24110033,Week 2,Deploy Docker Metabase on EC2 and validate app database with Codex assistance,Week 2/deploy/start-metabase.sh | Week 2/evidence/05-ec2-running.png,2.5,Done
 2026-12-15,24110033,Week 2,Connect Athena and verify all three dashboard queries with Codex assistance,Week 2/deploy/configure-metabase.py | Week 2/sql/04-dashboard-top-10.sql | Week 2/evidence/08-metabase-dashboard.png,2.5,Done
