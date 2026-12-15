@@ -1,0 +1,5 @@
+.env
+metabase.env
+*.pem
+*.ppk
+*.credentials
