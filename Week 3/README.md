@@ -20,4 +20,4 @@ EC2 `bi-metabase-week2`, RDS `bi-metabase-metadata` và dashboard tuần 2 đư�
 
 AWS tiếp nhận lệnh dừng EC2 và RDS sau khi kiểm thử. [Phản hồi AWS](evidence/05-session-stop.json)
 
-[Worklog phần 1](worklog.csv) ghi các đầu việc và minh chứng. Sinh viên điền số giờ trực tiếp thực hiện sau khi đối chiếu.
+[Worklog phần 1](worklog.csv) ghi các đầu việc và minh chứng.
