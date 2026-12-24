@@ -47,6 +47,5 @@ aws cloudformation deploy --region us-east-1 --stack-name self-hosted-bi-week3-m
 - [Trạng thái cảnh báo, tag và mẫu số liệu thực](evidence/07-cloudwatch-alarms-and-metrics.json)
 - [Ảnh CloudWatch Console](evidence/08-cloudwatch-alarms-console.jpg)
 - [Phản hồi lệnh dừng tài nguyên cuối phần 2](evidence/09-session-stop-part-2.json)
-- [Prompt AI phần 2](prompt-ai-phan-2.txt)
 
 Tài liệu AWS về [Alarm trong CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cloudwatch-alarm.html), [chỉ số EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html) và [chỉ số RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-metrics.html).
