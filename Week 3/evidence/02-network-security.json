@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-12-24T07:50:36+00:00",
+  "region": "us-east-1",
+  "account": "767397791197",
+  "instance": "i-017ce82ae7159efd2",
+  "security_group_ec2": "sg-091324074e75f4a36",
+  "ssm_online_verified_by_command": "9af99dcd-f285-43a5-9a9c-f4871674f73c",
+  "tcp_3000_public_rules_removed": [
+    "sgr-0fbbab4f31c15f291"
+  ],
+  "tcp_3000_public_rule_count_after": 0,
+  "imdsv2": "required",
+  "rds_identifier": "bi-metabase-metadata",
+  "rds_publicly_accessible": false,
+  "rds_storage_encrypted": true,
+  "rds_ingress": {
+    "tcp_port": 5432,
+    "source_security_group": "sg-091324074e75f4a36"
+  }
+}

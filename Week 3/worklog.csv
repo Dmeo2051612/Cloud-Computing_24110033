@@ -1,0 +1,3 @@
+Date,Owner,Phase,Task,Deliverable,Hours,Status
+2026-12-24,24110033,Week 3 Part 1,Verify Metabase health and rerun three Athena dashboard cards with Codex assistance,evidence/01-metabase-integration.txt | evidence/03-metabase-after-hardening.txt,,Verified
+2026-12-24,24110033,Week 3 Part 1,Remove public TCP 3000 ingress and verify RDS and EC2 security with Codex assistance,evidence/02-network-security.json | evidence/04-ec2-inbound-console.jpg,,Verified

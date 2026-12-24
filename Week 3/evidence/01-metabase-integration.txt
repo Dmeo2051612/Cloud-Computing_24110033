@@ -1,0 +1,12 @@
+Region: us-east-1
+Account: 767397791197
+SSM Command ID: 9af99dcd-f285-43a5-9a9c-f4871674f73c
+Status: Success
+2026-12-24T07:50:20+00:00
+metabase/metabase:v0.65.8 127.0.0.1:3000->3000/tcp
+Container binds to loopback; PostgreSQL application connection uses sslmode=verify-full
+Metabase health: ok
+Anonymous dashboard request: HTTP 401
+Số quốc gia và vùng lãnh thổ: 1 row(s), first result [156]
+10 quốc gia và vùng lãnh thổ dẫn đầu: 10 row(s), first result ['Finland', 7.769]
+Điểm hạnh phúc trung bình: 1 row(s), first result [5.407]
