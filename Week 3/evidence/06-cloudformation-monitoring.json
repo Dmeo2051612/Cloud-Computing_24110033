@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-12-24 10:20:27.925076+00:00",
+  "stack": "arn:aws:cloudformation:us-east-1:767397791197:stack/self-hosted-bi-week3-monitoring/40b41b60-ff83-11f1-b337-0ec93f49ff59",
+  "status": "CREATE_COMPLETE",
+  "repeat_deployment": "No updates are to be performed.",
+  "parameters": [
+    {
+      "ParameterKey": "MetadataDbId",
+      "ParameterValue": "bi-metabase-metadata"
+    },
+    {
+      "ParameterKey": "BiInstanceId",
+      "ParameterValue": "i-017ce82ae7159efd2"
+    }
+  ],
+  "tags": [
+    {
+      "Key": "Project",
+      "Value": "Self-Hosted-BI-Platform"
+    },
+    {
+      "Key": "Owner",
+      "Value": "24110033"
+    }
+  ],
+  "alarms": [
+    "bi-week3-ec2-cpu-high",
+    "bi-week3-ec2-status-check",
+    "bi-week3-rds-storage-low"
+  ]
+}

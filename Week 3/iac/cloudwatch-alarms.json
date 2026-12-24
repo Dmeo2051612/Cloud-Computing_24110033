@@ -1,0 +1,70 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "CloudWatch monitoring for the existing BI EC2 and RDS instances.",
+  "Parameters": {
+    "BiInstanceId": {
+      "Type": "AWS::EC2::Instance::Id",
+      "Description": "Existing EC2 instance running Metabase"
+    },
+    "MetadataDbId": {
+      "Type": "String",
+      "Description": "Existing RDS DB instance identifier"
+    }
+  },
+  "Resources": {
+    "Ec2Status": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bi-week3-ec2-status-check",
+        "AlarmDescription": "EC2 failed status checks for two consecutive minutes.",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed",
+        "Dimensions": [{"Name": "InstanceId", "Value": {"Ref": "BiInstanceId"}}],
+        "Statistic": "Maximum",
+        "Period": 60,
+        "EvaluationPeriods": 2,
+        "DatapointsToAlarm": 2,
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "missing",
+        "Tags": [{"Key": "Project", "Value": "Self-Hosted-BI-Platform"}, {"Key": "Owner", "Value": "24110033"}]
+      }
+    },
+    "Ec2Cpu": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bi-week3-ec2-cpu-high",
+        "AlarmDescription": "Average EC2 CPU is at least 80 percent in two of three five-minute periods.",
+        "Namespace": "AWS/EC2",
+        "MetricName": "CPUUtilization",
+        "Dimensions": [{"Name": "InstanceId", "Value": {"Ref": "BiInstanceId"}}],
+        "Statistic": "Average",
+        "Period": 300,
+        "EvaluationPeriods": 3,
+        "DatapointsToAlarm": 2,
+        "Threshold": 80,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "missing",
+        "Tags": [{"Key": "Project", "Value": "Self-Hosted-BI-Platform"}, {"Key": "Owner", "Value": "24110033"}]
+      }
+    },
+    "RdsStorage": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "bi-week3-rds-storage-low",
+        "AlarmDescription": "RDS free storage is below 2 GiB in two of three minutes.",
+        "Namespace": "AWS/RDS",
+        "MetricName": "FreeStorageSpace",
+        "Dimensions": [{"Name": "DBInstanceIdentifier", "Value": {"Ref": "MetadataDbId"}}],
+        "Statistic": "Minimum",
+        "Period": 60,
+        "EvaluationPeriods": 3,
+        "DatapointsToAlarm": 2,
+        "Threshold": 2147483648,
+        "ComparisonOperator": "LessThanThreshold",
+        "TreatMissingData": "missing",
+        "Tags": [{"Key": "Project", "Value": "Self-Hosted-BI-Platform"}, {"Key": "Owner", "Value": "24110033"}]
+      }
+    }
+  }
+}

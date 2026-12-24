@@ -1,0 +1,82 @@
+{
+  "timestamp_utc": "2026-12-24 10:21:02.996220+00:00",
+  "account": "767397791197",
+  "region": "us-east-1",
+  "alarms": [
+    {
+      "AlarmName": "bi-week3-ec2-cpu-high",
+      "Namespace": "AWS/EC2",
+      "MetricName": "CPUUtilization",
+      "Dimensions": [
+        {
+          "Name": "InstanceId",
+          "Value": "i-017ce82ae7159efd2"
+        }
+      ],
+      "Statistic": "Average",
+      "Period": 300,
+      "Threshold": 80.0,
+      "StateValue": "OK",
+      "TreatMissingData": "missing",
+      "TagCheck": {
+        "Project": "Self-Hosted-BI-Platform",
+        "Owner": "24110033"
+      },
+      "LatestDatapoint": {
+        "Timestamp": "2026-12-24 17:16:00+07:00",
+        "Average": 19.99866841991378,
+        "Unit": "Percent"
+      }
+    },
+    {
+      "AlarmName": "bi-week3-ec2-status-check",
+      "Namespace": "AWS/EC2",
+      "MetricName": "StatusCheckFailed",
+      "Dimensions": [
+        {
+          "Name": "InstanceId",
+          "Value": "i-017ce82ae7159efd2"
+        }
+      ],
+      "Statistic": "Maximum",
+      "Period": 60,
+      "Threshold": 1.0,
+      "StateValue": "OK",
+      "TreatMissingData": "missing",
+      "TagCheck": {
+        "Project": "Self-Hosted-BI-Platform",
+        "Owner": "24110033"
+      },
+      "LatestDatapoint": {
+        "Timestamp": "2026-12-24 17:19:00+07:00",
+        "Maximum": 0.0,
+        "Unit": "Count"
+      }
+    },
+    {
+      "AlarmName": "bi-week3-rds-storage-low",
+      "Namespace": "AWS/RDS",
+      "MetricName": "FreeStorageSpace",
+      "Dimensions": [
+        {
+          "Name": "DBInstanceIdentifier",
+          "Value": "bi-metabase-metadata"
+        }
+      ],
+      "Statistic": "Minimum",
+      "Period": 60,
+      "Threshold": 2147483648.0,
+      "StateValue": "OK",
+      "TreatMissingData": "missing",
+      "TagCheck": {
+        "Project": "Self-Hosted-BI-Platform",
+        "Owner": "24110033"
+      },
+      "LatestDatapoint": {
+        "Timestamp": "2026-12-24 17:20:00+07:00",
+        "Minimum": 18302922752.0,
+        "Unit": "Bytes"
+      }
+    }
+  ]
+}

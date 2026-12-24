@@ -1,3 +1,5 @@
-Date,Owner,Phase,Task,Deliverable,Hours,Estimated Hours,Status
-2026-12-24,24110033,Week 3 Part 1,Verify Metabase health and rerun three Athena dashboard cards with Codex assistance,evidence/01-metabase-integration.txt | evidence/03-metabase-after-hardening.txt,,2.0,Done
-2026-12-24,24110033,Week 3 Part 1,Remove public TCP 3000 ingress and verify RDS and EC2 security with Codex assistance,evidence/02-network-security.json | evidence/04-ec2-inbound-console.jpg,,2.5,Done
+Date,Owner,Phase,Task,Deliverable,Hours,Status
+2026-12-24,24110033,Week 3 Part 1,Verify Metabase health and rerun three Athena dashboard cards with Codex assistance,evidence/01-metabase-integration.txt | evidence/03-metabase-after-hardening.txt,,Done
+2026-12-24,24110033,Week 3 Part 1,Remove public TCP 3000 ingress and verify RDS and EC2 security with Codex assistance,evidence/02-network-security.json | evidence/04-ec2-inbound-console.jpg,,Done
+2026-12-24,24110033,Week 3 Part 2,Deploy and repeat-check CloudFormation monitoring stack with Codex assistance,iac/cloudwatch-alarms.json | evidence/06-cloudformation-monitoring.json,,Done
+2026-12-24,24110033,Week 3 Part 2,Verify CloudWatch alarm states metrics and tags with Codex assistance,evidence/07-cloudwatch-alarms-and-metrics.json | evidence/08-cloudwatch-alarms-console.jpg | evidence/09-session-stop-part-2.json,,Done

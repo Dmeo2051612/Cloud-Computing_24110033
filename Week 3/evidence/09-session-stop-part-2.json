@@ -1,0 +1,8 @@
+{
+  "timestamp_utc": "2026-12-24T10:22:08+00:00",
+  "region": "us-east-1",
+  "instance": "i-017ce82ae7159efd2",
+  "ec2_stop_response": "stopping",
+  "database": "bi-metabase-metadata",
+  "rds_stop_response": "stopping"
+}
