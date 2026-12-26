@@ -1,0 +1,56 @@
+{
+  "account": "767397791197",
+  "region": "us-east-1",
+  "verified_at": "2026-12-26T08:52:55.310337+07:00",
+  "rds": {
+    "id": "bi-metabase-metadata",
+    "status": "available",
+    "events": [
+      {
+        "SourceIdentifier": "bi-metabase-metadata",
+        "SourceType": "db-instance",
+        "Message": "Recovery of the DB instance has started. Recovery time will vary with the amount of data to be recovered.",
+        "EventCategories": [
+          "recovery"
+        ],
+        "Date": "2026-12-26 01:46:42.246000+00:00",
+        "SourceArn": "arn:aws:rds:us-east-1:767397791197:db:bi-metabase-metadata"
+      },
+      {
+        "SourceIdentifier": "bi-metabase-metadata",
+        "SourceType": "db-instance",
+        "Message": "DB instance restarted",
+        "EventCategories": [
+          "availability"
+        ],
+        "Date": "2026-12-26 01:48:40.456000+00:00",
+        "SourceArn": "arn:aws:rds:us-east-1:767397791197:db:bi-metabase-metadata"
+      },
+      {
+        "SourceIdentifier": "bi-metabase-metadata",
+        "SourceType": "db-instance",
+        "Message": "Recovery of the DB instance is complete.",
+        "EventCategories": [
+          "recovery"
+        ],
+        "Date": "2026-12-26 01:48:54.033000+00:00",
+        "SourceArn": "arn:aws:rds:us-east-1:767397791197:db:bi-metabase-metadata"
+      },
+      {
+        "SourceIdentifier": "bi-metabase-metadata",
+        "SourceType": "db-instance",
+        "Message": "DB instance started",
+        "EventCategories": [
+          "notification"
+        ],
+        "Date": "2026-12-26 01:49:39.231000+00:00",
+        "SourceArn": "arn:aws:rds:us-east-1:767397791197:db:bi-metabase-metadata"
+      }
+    ]
+  },
+  "ec2": {
+    "id": "i-017ce82ae7159efd2",
+    "state": "stopped",
+    "last_launch": "2026-12-26 01:41:29+00:00"
+  }
+}
