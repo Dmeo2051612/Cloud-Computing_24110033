@@ -1,0 +1,70 @@
+BÁO CÁO TIẾN ĐỘ TUẦN 4
+Nghiệm thu Self-Hosted BI Platform trên AWS Learner Lab
+
+Sinh viên — Lê Đăng Minh, MSSV 24110033
+Giảng viên hướng dẫn — Huỳnh Xuân Phụng
+Môi trường — AWS Learner Lab, us-east-1
+Ngày thực hiện — 26/12/2026 (UTC+07:00)
+
+1. CÔNG VIỆC ĐÃ THỰC HIỆN
+
+Theo nhận xét duyệt Tuần 3, phiên đầu Tuần 4 bổ sung hai dashboard còn thiếu, kiểm thử quyền viewer và xác minh quy trình mở lại hệ thống.
+
+Trên AWS Console, RDS PostgreSQL bi-metabase-metadata được bật và đạt trạng thái Available. EC2 bi-metabase-week2 đã chạy khi mở phiên lab. Để kiểm chứng đúng thứ tự theo yêu cầu của giảng viên, EC2 được dừng sau khi RDS sẵn sàng. Dữ liệu AWS API lúc 08:52:55 ghi nhận RDS available và EC2 stopped. EC2 được bật lại lúc 08:53:03 và chuyển sang Running. Kiểm tra qua Systems Manager sau đó xác nhận Metabase trả health ok. Hai bước có ảnh Console, dữ liệu API có mốc thời gian và commit riêng.
+
+Dashboard Tổng quan chỉ số hạnh phúc 2019 từ Tuần 2 tiếp tục sử dụng ba thẻ. Kết quả kiểm tra ghi nhận 156 quốc gia hoặc vùng lãnh thổ, điểm trung bình 5,407 và Phần Lan đứng đầu với 7,769 điểm.
+
+Dashboard Xếp hạng cuối và khoảng cách điểm bổ sung biểu đồ 10 quốc gia hoặc vùng lãnh thổ có điểm thấp nhất và chỉ số chênh lệch giữa điểm cao nhất và thấp nhất. Nam Sudan thấp nhất với 2,853 điểm. Chênh lệch giữa hai đầu bảng là 4,916 điểm.
+
+Dashboard Kinh tế và hỗ trợ xã hội bổ sung bảng phân nhóm GDP và hỗ trợ xã hội theo mức trung bình của bộ dữ liệu cùng biểu đồ phân tán GDP và điểm hạnh phúc. Bảng có bốn nhóm và biểu đồ nhận 156 dòng. Nhóm có cả GDP và hỗ trợ xã hội từ mức trung bình trở lên gồm 75 quốc gia hoặc vùng lãnh thổ, với điểm hạnh phúc trung bình 6,228.
+
+Nhóm Metabase BI Viewers được cấp quyền xem collection Báo cáo BI — Happiness 2019. Tài khoản kiểm thử viewer đọc được cả ba dashboard và chạy thành công cả bảy thẻ đã lưu. Yêu cầu sửa dashboard, đọc cấu hình quyền quản trị và thực thi câu SQL mới tham chiếu bảng Athena đều trả HTTP 403. Yêu cầu đọc dashboard khi chưa đăng nhập trả HTTP 401. Hai ảnh dashboard mới được chụp bằng phiên viewer. Sau khi lấy minh chứng, AWS API xác nhận cả EC2 và RDS đã dừng lúc 09:07:17. Learner Lab sau đó hiển thị bộ đếm 00:00.
+
+Trong phiên sau, RDS đạt Available trước khi EC2 được bật lại. Kiểm thử cache trực tiếp trên Athena chạy cùng một câu SQL, bảng, workgroup primary và nơi lưu kết quả. Lần đối chứng tắt Result Reuse, quét 8.822 byte và mất 1.312 ms. Lần bật Result Reuse với tuổi tối đa 15 phút quét 0 byte, mất 254 ms và có ReusedPreviousResult=true. Hai lần đều trả 156 quốc gia hoặc vùng lãnh thổ, trung bình 5,407 điểm và chênh lệch 4,916 điểm.
+
+Nguồn Athena trong Metabase được bật Result Reuse qua JDBC với tuổi tối đa 15 phút. Tùy chọn gắn ID người dùng và query hash vào câu SQL được tắt để các lần gửi của thẻ giữ cùng chuỗi SQL. Thẻ đếm quốc gia trả 156 ở cả ba lần. Athena ghi lần đối chứng quét 8.822 byte trong 543 ms, hai lần tái sử dụng đều quét 0 byte trong 263 ms và 261 ms. Thời gian này là thời gian phía Athena, lấy từ TotalExecutionTimeInMillis. Kết quả phản ánh phép thử trên bảng CSV tĩnh của đề tài.
+
+Kiểm thử tổng sau khi bật cache xác nhận viewer chạy được cả 7 thẻ trên 3 dashboard. EC2 tiếp tục yêu cầu IMDSv2 và không có luật mở cổng Metabase 3000. Có một luật SSH giới hạn IPv4 /32. RDS riêng tư, mã hóa và chỉ nhận TCP 5432 từ security group EC2. Ba cảnh báo CloudWatch vẫn tồn tại. Tại thời điểm đối chiếu, hai cảnh báo ở trạng thái OK và cảnh báo status check EC2 ở trạng thái INSUFFICIENT_DATA sau khi bật lại. Demo có phụ đề trình bày sơ đồ kiến trúc, ba dashboard, quyền viewer, phép thử cache và kết quả dọn tài nguyên.
+
+2. NGUỒN DỮ LIỆU VÀ KIẾN TRÚC
+
+Các dashboard truy vấn bảng ngoài bi_analytics_db.happiness_2019 bằng Amazon Athena. Bảng đọc tệp 2019.csv lưu ở Amazon S3. Metabase tiếp tục chạy bằng Docker trên EC2 và dùng RDS PostgreSQL làm cơ sở dữ liệu metadata. Kiểm thử sử dụng AWS Systems Manager và truy cập Metabase qua địa chỉ loopback trên EC2.
+
+3. PHÂN CÔNG, THỜI LƯỢNG VÀ WORKLOG
+
+Sinh viên mở AWS Learner Lab, xác định phạm vi hai phiên, cung cấp tổng thời lượng và chọn mức dọn tài nguyên để giữ hệ thống phục vụ vấn đáp. Phiên đầu ghi 5,5 giờ, gồm 1,0 giờ xác minh quy trình khởi động và kiểm tra Metabase, 2,5 giờ bổ sung hai dashboard và 2,0 giờ kiểm thử viewer. Phiên sau ghi 4,5 giờ, gồm 1,5 giờ kiểm thử cache Athena trực tiếp và qua Metabase, 1,5 giờ kiểm thử tổng và chuẩn bị video, 1,5 giờ tổng hợp chi phí và dọn tài nguyên. Worklog có sáu đầu việc dưới Phase Week 4 với trạng thái Done, tổng cộng 10,0 giờ.
+
+4. KHAI BÁO LLM/AI
+
+OpenAI Codex hỗ trợ thiết kế hai dashboard, soạn SQL Athena, viết mã cấu hình và các ca kiểm thử viewer, cache và hạ tầng. Theo yêu cầu của sinh viên, Codex trực tiếp thao tác AWS Console và API để khởi động, cấu hình, kiểm thử trên Learner Lab, thu thập số liệu chi phí, dọn tệp tạm, dừng máy, dựng video minh chứng, cập nhật báo cáo và tạo commit. Sinh viên mở phiên lab, cung cấp yêu cầu của giảng viên, quyết định phạm vi, thời lượng ghi nhận và phạm vi dọn tài nguyên.
+
+5. CHI PHÍ VÀ DỌN TÀI NGUYÊN
+
+Số chốt khi lập báo cáo lấy từ AWS Cost Explorer, chỉ tiêu UnblendedCost toàn tài khoản từ 01/12 đến hết 26/12/2026, là 5,28 USD. Chi phí RDS khoảng 4,68 USD, chiếm 88,6 phần trăm tổng số liệu. EC2 Compute khoảng 0,12 USD, EC2 Other khoảng 0,44 USD, Athena khoảng 0,00245 USD và S3 khoảng 0,00176 USD. AWS đánh dấu kỳ này Estimated, nên các khoản ghi nhận muộn có thể làm thay đổi số cuối. Bộ đếm ngân sách Learner Lab hiển thị Used $5.2 of $50.
+
+Đã xóa hai tệp kết quả tạm của phép thử Athena. AWS xác nhận cả EC2 và RDS đã dừng lúc 17:36:52 (UTC+07), sau đó Learner Lab hiển thị 00:00. Hệ thống và dữ liệu được giữ để có thể mở lại khi vấn đáp. Dung lượng lưu trữ được giữ lại vẫn có thể tiếp tục tính phí. RDS tự khởi động lại sau tối đa 7 ngày dừng liên tục.
+
+6. REPOSITORY VÀ MINH CHỨNG
+
+Thư mục Tuần 4 — https://github.com/Dmeo2051612/Cloud-Computing_24110033/tree/main/Week%204
+Commit xác minh RDS Available — https://github.com/Dmeo2051612/Cloud-Computing_24110033/commit/cdeb296
+Commit xác minh EC2 và Metabase — https://github.com/Dmeo2051612/Cloud-Computing_24110033/commit/5bce169
+Commit bổ sung dashboard và kiểm thử viewer — https://github.com/Dmeo2051612/Cloud-Computing_24110033/commit/df57cf2
+Commit ghi kết quả phiên đầu và worklog — https://github.com/Dmeo2051612/Cloud-Computing_24110033/commit/8dd8390
+Ảnh RDS Available — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/cdeb296/Week%204/evidence/01b-rds-available.jpg
+Ảnh EC2 Running — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/5bce169/Week%204/evidence/02a-ec2-running.jpg
+Kết quả kiểm thử quyền viewer — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/df57cf2/Week%204/evidence/03-dashboard-viewer-api.json
+Ảnh dashboard Xếp hạng cuối — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/df57cf2/Week%204/evidence/04-viewer-ranking.png
+Ảnh dashboard Kinh tế và hỗ trợ xã hội — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/df57cf2/Week%204/evidence/05-viewer-factors.png
+Kết quả dừng tài nguyên — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/main/Week%204/evidence/06-session-stop.json
+Ảnh kết thúc Learner Lab — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/main/Week%204/evidence/07-learner-lab-ended.jpg
+Worklog Tuần 4 — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/main/Week%204/worklog.csv
+Sơ đồ kiến trúc sau Tuần 4 — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/main/Week%204/Kien-truc-Self-Hosted-BI-Platform.png
+Commit đo cache trực tiếp trên Athena — https://github.com/Dmeo2051612/Cloud-Computing_24110033/commit/d80ef4b
+Commit kiểm thử Metabase và cache JDBC — https://github.com/Dmeo2051612/Cloud-Computing_24110033/commit/f25501f
+Số liệu Athena API — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/d80ef4b/Week%204/evidence/10-athena-cache-ab.json
+Lịch sử Athena cho truy vấn Metabase — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/f25501f/Week%204/evidence/11b-athena-jdbc-executions.json
+Console cache hit của Metabase — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/f25501f/Week%204/evidence/11d-metabase-cache-console.jpg
+Số liệu chi phí — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/main/Week%204/evidence/13-cost-api.json
+Kết quả dọn và dừng phiên sau — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/main/Week%204/evidence/14b-session2-stop.json
+Video demo 1 phút 54 giây — https://github.com/Dmeo2051612/Cloud-Computing_24110033/blob/main/Week%204/Demo-Self-Hosted-BI-Platform.mp4

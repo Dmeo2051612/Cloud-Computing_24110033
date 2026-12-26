@@ -1,0 +1,17 @@
+{
+  "account": "767397791197",
+  "region": "us-east-1",
+  "observed_at": "2026-12-26T17:30:41+07:00",
+  "bucket": "bi-athena-results-24110033",
+  "prefix": "week4-cache/",
+  "deleted_test_objects": [
+    "week4-cache/170df6ef-c0af-409f-b67f-992d57f72754.csv",
+    "week4-cache/170df6ef-c0af-409f-b67f-992d57f72754.csv.metadata"
+  ],
+  "bytes_removed": 261,
+  "matching_objects_remaining": [],
+  "project_buckets_retained": [
+    "bi-datalake-raw-24110033",
+    "bi-athena-results-24110033"
+  ]
+}

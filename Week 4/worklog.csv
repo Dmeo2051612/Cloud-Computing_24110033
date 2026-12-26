@@ -2,3 +2,6 @@ Date,Owner,Phase,Task,Deliverable,Hours,Status
 2026-12-26,24110033,Week 4,Verify RDS before restarting EC2 and check Metabase health with Codex assistance,evidence/01b-rds-available.jpg | evidence/01c-before-ec2-start.json | evidence/02a-ec2-running.jpg | evidence/02b-ec2-metabase-health.json,1.0,Done
 2026-12-26,24110033,Week 4,Add and validate two Athena-backed Metabase dashboards with Codex assistance,deploy/configure-dashboards-and-viewer.py | evidence/04-viewer-ranking.png | evidence/05-viewer-factors.png,2.5,Done
 2026-12-26,24110033,Week 4,Verify viewer access and restricted operations with Codex assistance,evidence/03-dashboard-viewer-api.json,2.0,Done
+2026-12-26,24110033,Week 4,Measure Athena result reuse directly and through Metabase JDBC with Codex assistance,evidence/10-athena-cache-ab.json | evidence/11b-athena-jdbc-executions.json | evidence/11d-metabase-cache-console.jpg,1.5,Done
+2026-12-26,24110033,Week 4,Run regression checks and prepare the dashboard demo with Codex assistance,evidence/11-metabase-cache-run.json | evidence/11c-aws-regression.json | Demo-Self-Hosted-BI-Platform.mp4,1.5,Done
+2026-12-26,24110033,Week 4,Report AWS cost and complete temporary cleanup and session shutdown with Codex assistance,evidence/13-cost-api.json | evidence/14a-cache-cleanup.json | evidence/14b-session2-stop.json | evidence/14c-session-ended.jpg,1.5,Done

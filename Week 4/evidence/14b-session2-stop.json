@@ -1,0 +1,12 @@
+{
+  "account": "767397791197",
+  "region": "us-east-1",
+  "requested_at": "2026-12-26T17:32:24.726375+07:00",
+  "ec2_id": "i-017ce82ae7159efd2",
+  "rds_id": "bi-metabase-metadata",
+  "ec2_response": "stopping",
+  "rds_response": "stopping",
+  "last_checked_at": "2026-12-26T17:36:52.193938+07:00",
+  "ec2_last_observed": "stopped",
+  "rds_last_observed": "stopped"
+}
