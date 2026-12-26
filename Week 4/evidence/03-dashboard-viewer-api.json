@@ -1,0 +1,93 @@
+{
+  "dashboard_checks": [
+    {
+      "id": 1,
+      "name": "Tổng quan chỉ số hạnh phúc 2019",
+      "can_write": false,
+      "cards": [
+        {
+          "name": "10 quốc gia và vùng lãnh thổ dẫn đầu",
+          "row_count": 10,
+          "first_row": [
+            "Finland",
+            7.769
+          ]
+        },
+        {
+          "name": "Điểm hạnh phúc trung bình",
+          "row_count": 1,
+          "first_row": [
+            5.407
+          ]
+        },
+        {
+          "name": "Số quốc gia và vùng lãnh thổ",
+          "row_count": 1,
+          "first_row": [
+            156
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "2019 — Xếp hạng cuối và khoảng cách điểm",
+      "can_write": false,
+      "cards": [
+        {
+          "name": "Chênh lệch điểm cao nhất và thấp nhất",
+          "row_count": 1,
+          "first_row": [
+            4.916
+          ]
+        },
+        {
+          "name": "10 quốc gia và vùng lãnh thổ có điểm thấp nhất",
+          "row_count": 10,
+          "first_row": [
+            "South Sudan",
+            2.853
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "2019 — Kinh tế và hỗ trợ xã hội",
+      "can_write": false,
+      "cards": [
+        {
+          "name": "GDP và điểm hạnh phúc theo quốc gia",
+          "row_count": 156,
+          "first_row": [
+            1.34,
+            7.769,
+            "Finland"
+          ]
+        },
+        {
+          "name": "Điểm trung bình theo mức GDP và hỗ trợ xã hội",
+          "row_count": 4,
+          "first_row": [
+            "At or above avg",
+            "At or above avg",
+            75,
+            6.228
+          ]
+        }
+      ]
+    }
+  ],
+  "anonymous_read_http": 401,
+  "viewer_edit_http": 403,
+  "viewer_admin_http": 403,
+  "viewer_native_sql": 403,
+  "viewer_group": "BI Viewers",
+  "collection_id": 3,
+  "tested_at": "2026-12-26T02:02:06+00:00",
+  "account": "767397791197",
+  "region": "us-east-1",
+  "instance": "i-017ce82ae7159efd2",
+  "ssm_command_id": "744b026a-11b0-4bc6-a21c-b5bb71a82d00",
+  "ssm_status": "Success"
+}
