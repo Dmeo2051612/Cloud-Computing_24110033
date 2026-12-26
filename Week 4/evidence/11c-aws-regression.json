@@ -1,0 +1,38 @@
+{
+  "account": "767397791197",
+  "region": "us-east-1",
+  "observed_at": "2026-12-26T17:29:04+07:00",
+  "ec2": {
+    "id": "i-017ce82ae7159efd2",
+    "state": "running",
+    "inbound_rules": 1,
+    "public_metabase_tcp_3000": false,
+    "ssh": "existing IPv4 /32 allow rule",
+    "http_tokens": "required"
+  },
+  "rds": {
+    "id": "bi-metabase-metadata",
+    "state": "available",
+    "public": false,
+    "encrypted": true,
+    "inbound_tcp_port": 5432,
+    "inbound_source": "Metabase EC2 security group"
+  },
+  "cloudwatch": [
+    {
+      "name": "bi-week3-ec2-cpu-high",
+      "metric": "CPUUtilization",
+      "state": "OK"
+    },
+    {
+      "name": "bi-week3-ec2-status-check",
+      "metric": "StatusCheckFailed",
+      "state": "INSUFFICIENT_DATA"
+    },
+    {
+      "name": "bi-week3-rds-storage-low",
+      "metric": "FreeStorageSpace",
+      "state": "OK"
+    }
+  ]
+}

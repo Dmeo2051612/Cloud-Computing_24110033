@@ -1,0 +1,82 @@
+{
+  "card": "Số quốc gia và vùng lãnh thổ",
+  "card_id": 1,
+  "baseline": {
+    "from": "2026-12-26T10:30:02.754547+00:00",
+    "to": "2026-12-26T10:30:05.732333+00:00"
+  },
+  "reuse_enabled": {
+    "from": "2026-12-26T10:30:07.046791+00:00",
+    "to": "2026-12-26T10:30:10.219252+00:00"
+  },
+  "result": [
+    [
+      156
+    ]
+  ],
+  "jdbc_options": "EnableResultReuseByAge=TRUE;MaxResultReuseAgeInMinutes=15;",
+  "include_user_id_and_hash": false,
+  "dashboards": [
+    {
+      "id": 1,
+      "name": "Tổng quan chỉ số hạnh phúc 2019",
+      "can_write": false,
+      "cards": [
+        {
+          "id": 1,
+          "name": "Số quốc gia và vùng lãnh thổ",
+          "rows": 1
+        },
+        {
+          "id": 2,
+          "name": "Điểm hạnh phúc trung bình",
+          "rows": 1
+        },
+        {
+          "id": 3,
+          "name": "10 quốc gia và vùng lãnh thổ dẫn đầu",
+          "rows": 10
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "2019 — Xếp hạng cuối và khoảng cách điểm",
+      "can_write": false,
+      "cards": [
+        {
+          "id": 4,
+          "name": "10 quốc gia và vùng lãnh thổ có điểm thấp nhất",
+          "rows": 10
+        },
+        {
+          "id": 5,
+          "name": "Chênh lệch điểm cao nhất và thấp nhất",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "2019 — Kinh tế và hỗ trợ xã hội",
+      "can_write": false,
+      "cards": [
+        {
+          "id": 6,
+          "name": "Điểm trung bình theo mức GDP và hỗ trợ xã hội",
+          "rows": 4
+        },
+        {
+          "id": 7,
+          "name": "GDP và điểm hạnh phúc theo quốc gia",
+          "rows": 156
+        }
+      ]
+    }
+  ],
+  "account": "767397791197",
+  "region": "us-east-1",
+  "instance": "i-017ce82ae7159efd2",
+  "ssm_command_id": "4e3384a8-d233-497c-9844-2e49dc6ef2fa",
+  "ssm_status": "Success"
+}
