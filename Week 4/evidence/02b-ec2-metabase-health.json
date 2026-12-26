@@ -1,0 +1,16 @@
+{
+  "account": "767397791197",
+  "region": "us-east-1",
+  "verified_at": "2026-12-26T08:57:41+07:00",
+  "ec2": {
+    "id": "i-017ce82ae7159efd2",
+    "state": "running",
+    "launch_time": "2026-12-26 01:53:03+00:00"
+  },
+  "rds": {
+    "id": "bi-metabase-metadata",
+    "state": "available"
+  },
+  "ssm_command_id": "04ba55fe-68e8-4180-8a35-d548ff5a1d98",
+  "metabase_health": "ok"
+}
