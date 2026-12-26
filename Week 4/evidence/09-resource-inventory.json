@@ -1,0 +1,37 @@
+{
+  "account": "767397791197",
+  "region": "us-east-1",
+  "observed_at": "2026-12-26T17:20:58+07:00",
+  "ec2": {
+    "id": "i-017ce82ae7159efd2",
+    "state": "running",
+    "type": "t3.medium",
+    "volumes": [
+      "vol-0017633c60852677a"
+    ]
+  },
+  "rds": {
+    "id": "bi-metabase-metadata",
+    "state": "stopped",
+    "type": "db.t3.micro",
+    "allocated_gib": 20
+  },
+  "cloudformation": {
+    "name": "self-hosted-bi-week3-monitoring",
+    "status": "CREATE_COMPLETE"
+  },
+  "s3": [
+    {
+      "name": "bi-datalake-raw-24110033",
+      "objects": 4,
+      "size_bytes": 17644,
+      "project_tags_match": true
+    },
+    {
+      "name": "bi-athena-results-24110033",
+      "objects": 199,
+      "size_bytes": 85875,
+      "project_tags_match": true
+    }
+  ]
+}

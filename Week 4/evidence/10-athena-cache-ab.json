@@ -1,0 +1,60 @@
+{
+  "account": "767397791197",
+  "region": "us-east-1",
+  "workgroup": "primary",
+  "catalog": "AwsDataCatalog",
+  "database": "bi_analytics_db",
+  "sql": "SELECT COUNT(*) AS countries_or_regions, ROUND(AVG(score), 3) AS avg_score, ROUND(MAX(score) - MIN(score), 3) AS score_span FROM bi_analytics_db.happiness_2019",
+  "configured_reuse_max_minutes": 15,
+  "fresh": {
+    "id": "170df6ef-c0af-409f-b67f-992d57f72754",
+    "state": "SUCCEEDED",
+    "reuse_requested": false,
+    "reused_previous_result": false,
+    "data_scanned_bytes": 8822,
+    "engine_ms": 994,
+    "athena_total_ms": 1312,
+    "client_elapsed_ms": 2199,
+    "submitted_at": "2026-12-26 17:21:23.412000+07:00",
+    "finished_at": "2026-12-26 17:21:24.724000+07:00",
+    "s3_output": "s3://bi-athena-results-24110033/week4-cache/170df6ef-c0af-409f-b67f-992d57f72754.csv",
+    "rows": [
+      [
+        "countries_or_regions",
+        "avg_score",
+        "score_span"
+      ],
+      [
+        "156",
+        "5.407",
+        "4.916"
+      ]
+    ]
+  },
+  "cached": {
+    "id": "52d26b8e-7f20-4dea-b65b-633ca973562b",
+    "state": "SUCCEEDED",
+    "reuse_requested": true,
+    "reused_previous_result": true,
+    "data_scanned_bytes": 0,
+    "engine_ms": 139,
+    "athena_total_ms": 254,
+    "client_elapsed_ms": 681,
+    "submitted_at": "2026-12-26 17:21:26.042000+07:00",
+    "finished_at": "2026-12-26 17:21:26.296000+07:00",
+    "s3_output": "s3://bi-athena-results-24110033/week4-cache/170df6ef-c0af-409f-b67f-992d57f72754.csv",
+    "rows": [
+      [
+        "countries_or_regions",
+        "avg_score",
+        "score_span"
+      ],
+      [
+        "156",
+        "5.407",
+        "4.916"
+      ]
+    ]
+  },
+  "collected_at": "2026-12-26 10:21:26.377975+00:00"
+}

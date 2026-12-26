@@ -1,0 +1,36 @@
+{
+  "account": "767397791197",
+  "region": "us-east-1",
+  "observed_at": "2026-12-26T17:25:33+07:00",
+  "events": [
+    {
+      "at": "2026-12-26T17:20:52+07:00",
+      "rds": "stopped",
+      "ec2": "running"
+    },
+    {
+      "at": "2026-12-26T17:20:53+07:00",
+      "ec2_stop_requested": true
+    },
+    {
+      "at": "2026-12-26T17:20:53+07:00",
+      "rds_start_requested": true
+    },
+    {
+      "at": "2026-12-26T17:25:10+07:00",
+      "rds": "available",
+      "ec2": "stopped"
+    },
+    {
+      "at": "2026-12-26T17:25:11+07:00",
+      "ec2_start_requested": true
+    },
+    {
+      "at": "2026-12-26T17:25:33+07:00",
+      "rds": "backing-up",
+      "ec2": "running",
+      "ssm": "Online",
+      "ec2_launch_at": "2026-12-26 10:25:12+00:00"
+    }
+  ]
+}
